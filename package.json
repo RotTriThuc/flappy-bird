@@ -1,0 +1,15 @@
+{
+  "name": "flappy-bird-canvas",
+  "version": "1.0.0",
+  "description": "Flappy Bird HTML5 Canvas + Leaderboard API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+} 

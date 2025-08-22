@@ -1,0 +1,62 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #8dd9ff 0%, #c3f1ff 60%, #ffffff 100%);
+  color: #0b1521;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+@media (prefers-color-scheme: dark) {
+  body { background: linear-gradient(180deg, #082032 0%, #0e2a44 60%, #123b5a 100%); color: #e7f3ff; }
+}
+
+canvas#game {
+  width: min(100vw, 420px);
+  height: calc(min(100vw, 420px) * 16 / 9);
+  max-height: min(88vh, 780px);
+  max-width: calc(min(88vh, 780px) * 9 / 16);
+  image-rendering: pixelated;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  background: transparent;
+}
+
+#ui { position: fixed; top: 12px; right: 12px; z-index: 10; }
+#btnSettings {
+  border: none; border-radius: 999px; width: 36px; height: 36px;
+  background: rgba(255,255,255,0.9); box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  cursor: pointer; font-size: 16px;
+}
+#btnSettings:hover { transform: translateY(-1px); }
+
+#panel {
+  margin-top: 8px; min-width: 260px; max-width: 320px;
+  background: rgba(255,255,255,0.96);
+  color: #0b1521;
+  border-radius: 10px; padding: 10px 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  backdrop-filter: blur(6px);
+  display: none;
+}
+#panel[aria-hidden="false"] { display: block; }
+#panel .row { display: grid; gap: 8px; margin-bottom: 8px; }
+#panel label { font-size: 12px; display: grid; gap: 6px; }
+#panel input[type="text"],
+#panel input[type="url"],
+#panel input:not([type]),
+#panel select,
+#panel input[type="color"] { height: 32px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.15); padding: 0 8px; }
+#panel input[type="color"] { padding: 0; }
+#panel .actions { display: flex; justify-content: flex-end; }
+#btnSave { height: 34px; padding: 0 12px; border-radius: 8px; border: none; background: #0ea5e9; color: white; cursor: pointer; }
+#btnSave:hover { background: #0284c7; }
+
+@media (prefers-color-scheme: dark) {
+  #btnSettings { background: rgba(20,28,40,0.9); color: #e7f3ff; }
+  #panel { background: rgba(20,28,40,0.96); color: #e7f3ff; border: 1px solid rgba(255,255,255,0.08); }
+  #panel input, #panel select { background: rgba(255,255,255,0.06); color: inherit; border-color: rgba(255,255,255,0.12); }
+}
+
+noscript { position: fixed; top: 8px; left: 8px; padding: 6px 10px; background: #ffd7d7; color: #4b0000; border-radius: 6px; } 

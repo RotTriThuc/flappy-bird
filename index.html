@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Flappy Bird – Canvas</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <noscript>Game cần JavaScript để chạy.</noscript>
+
+    <div id="ui">
+      <button id="btnSettings" title="Cài đặt">⚙️</button>
+      <div id="panel" aria-hidden="true">
+        <div class="row">
+          <label>Tên người chơi
+            <input id="nameInput" maxlength="20" placeholder="Player" />
+          </label>
+        </div>
+        <div class="row">
+          <label>API URL (online)
+            <input id="apiInput" placeholder="http://localhost:3000" />
+          </label>
+        </div>
+        <div class="row">
+          <label>Skin
+            <select id="skinSelect"></select>
+          </label>
+        </div>
+        <div id="customSkin" class="row" hidden>
+          <label>Thân <input type="color" id="bodyColor" value="#ffeb3b" /></label>
+          <label>Cánh <input type="color" id="wingColor" value="#f7d21e" /></label>
+          <label>Mỏ <input type="color" id="beakColor" value="#ff9800" /></label>
+          <label>Mắt <input type="color" id="eyeColor" value="#111111" /></label>
+        </div>
+        <div class="row actions">
+          <button id="btnSave">Lưu</button>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="game" aria-label="Flappy Bird"></canvas>
+    <script src="main.js"></script>
+  </body>
+</html> 
